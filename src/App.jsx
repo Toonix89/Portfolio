@@ -15,7 +15,7 @@ function App() {
 
       {/* Barra Lateral (Sidebar) */}
       <aside className={`bg-white border-r border-gray-200 flex flex-col items-center py-6 justify-between select-none transition-all duration-300 ease-in-out ${
-          menuAbierto ? 'w-36 md:w-36' : 'w-16 md:w-16'
+          menuAbierto ? 'w-24 md:w-24' : 'w-16 md:w-16'
         }`}>
 
         {/* Boton icono menu */}
