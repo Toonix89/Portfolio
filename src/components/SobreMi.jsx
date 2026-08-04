@@ -1,8 +1,8 @@
 import FadeIn from './FadeIn'
-import { Code2, Palette, Layout, Sparkles, FileText, Mail, CpuIcon, LayoutGridIcon, MonitorPlayIcon, Bot, Code, Terminal, Clapperboard } from 'lucide-react'
+import { Code2, FileText, CpuIcon, MonitorPlayIcon, Bot, Code, Terminal, Clapperboard } from 'lucide-react'
 import miFoto from '../assets/fotopfp.png'
 
-export default function SobreMi({ setSeccionActiva }) {
+export default function SobreMi() {
   //Stack Tecnológico
   const categoriasStack = [
     {

@@ -1,17 +1,41 @@
 import FadeIn from './FadeIn'
-import { Mail, MapPin, Send, CheckCircle2, PhoneIcon } from 'lucide-react'
-import { useState } from 'react'
+import { Mail, MapPin, CheckCircle2, PhoneIcon } from 'lucide-react'
+import { useRef, useState } from 'react'
+
+const TIEMPO_MINIMO_MS = 3000
+const MAX_MENSAJE = 2000
 
 export default function Contacto() {
   const [enviado, setEnviado] = useState(false)
   const [cargando, setCargando] = useState(false)
+  const inicio = useRef(null)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setCargando(true)
 
     const form = e.target
     const data = new FormData(form)
+
+    if (data.get('_honey')) {
+      return
+    }
+
+    const mensaje = data.get('message')
+    if (mensaje.length > MAX_MENSAJE) {
+      alert(`El mensaje no puede superar los ${MAX_MENSAJE} caracteres.`)
+      return
+    }
+
+    if (inicio.current === null) {
+      inicio.current = Date.now()
+    }
+
+    if (Date.now() - inicio.current < TIEMPO_MINIMO_MS) {
+      alert("El mensaje se ha enviado demasiado rápido. Espera unos segundos e inténtalo de nuevo.")
+      return
+    }
+
+    setCargando(true)
 
     try {
       const response = await fetch("https://formspree.io/f/xlgqodea", {
@@ -29,7 +53,7 @@ export default function Contacto() {
       } else {
         alert("Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.")
       }
-    } catch (error) {
+    } catch {
       alert("Error de red. Inténtalo más tarde.")
     } finally {
       setCargando(false)
@@ -157,6 +181,14 @@ export default function Contacto() {
                         </h3>
 
                         <form onSubmit={handleSubmit} className="space-y-6">
+                            <input
+                                type="text"
+                                name="_honey"
+                                tabIndex="-1"
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="hidden"
+                            />
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-3">
                                     <label className="text-base font-semibold text-gray-700 block">
@@ -203,13 +235,15 @@ export default function Contacto() {
                                     rows="6"
                                     name="message"
                                     required
+                                    maxLength={2000}
                                     className="w-full px-5 py-4 bg-gray-50/50 border border-gray-200 text-gray-800 text-base focus:outline-none focus:border-blue-500 focus:bg-white transition-all resize-none"
                                     />
                             </div>
 
                             <button
                                 type="submit"
-                                className="w-full md:w-auto flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-10 py-4 text-base transition-all shadow-sm hover:shadow cursor-pointer">
+                                disabled={cargando}
+                                className="w-full md:w-auto flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-10 py-4 text-base transition-all shadow-sm hover:shadow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
                                 {enviado ? (
                                     <>
                                     <CheckCircle2 size={22} />
@@ -217,7 +251,7 @@ export default function Contacto() {
                                     </>
                                 ) : (
                                     <>
-                                    <span>Enviar mensaje</span>
+                                    <span>{cargando ? "Enviando..." : "Enviar mensaje"}</span>
                                     </>
                                 )}
                             </button>

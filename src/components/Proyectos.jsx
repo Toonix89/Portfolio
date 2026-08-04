@@ -1,7 +1,6 @@
 import FadeIn from './FadeIn'
-import { ExternalLink, Code2, ArrowRight } from 'lucide-react'
+import { Code2, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { proyectosData } from '../data/proyectosData'
 
 export default function Proyectos() {
   const listaProyectos = [
