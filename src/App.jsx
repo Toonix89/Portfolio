@@ -1,12 +1,11 @@
-import { useState } from 'react'
-import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Routes, Route, NavLink, Navigate, useLocation } from 'react-router-dom'
 import { User, FileText, Mail } from 'lucide-react'
 import MenuIcon from './components/MenuIcon'
 import SobreMi from './components/SobreMi'
 import Contacto from './components/Contacto'
 import Proyectos from './components/Proyectos'
 import ProyectoDetalle from './components/ProyectoDetalle'
-import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   const [menuAbierto, setMenuAbierto] = useState(false)
@@ -107,13 +106,13 @@ function App() {
           </NavLink>
         </nav>
 
-        {/*Situar secciones en el centro */}
+        {/* Situar secciones en el centro */}
         <div className="h-7" />
 
       </aside>
 
-      {/* Contenido principal */}
-      <main className="flex-1 p-6 md:p-12 overflow-y-auto scroll-smooth">
+      {/* Contenido principal vinculado a la referencia mainRef */}
+      <main ref={mainRef} className="flex-1 p-6 md:p-12 overflow-y-auto scroll-smooth">
         <Routes>
           <Route path="/" element={<Navigate to="/sobre-mi" replace />} />
           <Route path="/sobre-mi" element={<SobreMi />} />
