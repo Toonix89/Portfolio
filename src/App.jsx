@@ -1,14 +1,24 @@
 import { useState } from 'react'
-import { Routes, Route, NavLink, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom'
 import { User, FileText, Mail } from 'lucide-react'
 import MenuIcon from './components/MenuIcon'
 import SobreMi from './components/SobreMi'
 import Contacto from './components/Contacto'
 import Proyectos from './components/Proyectos'
 import ProyectoDetalle from './components/ProyectoDetalle'
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   const [menuAbierto, setMenuAbierto] = useState(false)
+  const location = useLocation()
+  const mainRef = useRef(null)
+
+  // Reinicio scroll al cambiar ruta
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTo(0, 0)
+    }
+  }, [location.pathname])
 
   return (
     <div className="flex h-screen bg-gray-100 text-gray-800 font-sans overflow-hidden">
