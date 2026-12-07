@@ -93,7 +93,7 @@ export default function SobreMi() {
           <FadeIn delay={600}>
               <div className="flex gap-4 pt-3">
                 <a 
-                  href="/cv-pablo-colomino.pdf" 
+                  href={`${import.meta.env.BASE_URL}cv-pablo-colomino.pdf`} 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 bg-white border border-gray-200 hover:bg-gray-50 text-gray-800 font-semibold text-base px-6 py-3.5 transition-all shadow-sm hover:shadow-md cursor-pointer"
