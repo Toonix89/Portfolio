@@ -80,7 +80,7 @@ export default function ProyectoDetalle() {
             <div className="relative aspect-16/9 w-full bg-gray-100 border border-gray-200 overflow-hidden shadow-xs">
                 {proyecto.imagen ? (
                     <img
-                        src={proyecto.imagen}
+                        src={`${import.meta.env.BASE_URL}${proyecto.imagen.replace(/^\//, '')}`}
                         alt={`Imagen de ${proyecto.titulo}`}
                         className={`w-full h-full object-center ${
                             proyecto.fit === 'contain' 
