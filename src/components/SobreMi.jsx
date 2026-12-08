@@ -1,41 +1,57 @@
 import FadeIn from './FadeIn'
-import { Code2, FileText, CpuIcon, MonitorPlayIcon, Bot, Code, Terminal, Clapperboard } from 'lucide-react'
+import { Code2, FileText, CpuIcon, MonitorPlayIcon, Bot, Code, Terminal, Layout, Server, Database } from 'lucide-react'
 import miFoto from '../assets/fotopfp.png'
 
 export default function SobreMi() {
   //Stack Tecnológico
   const categoriasStack = [
     {
-      titulo: 'IA & Visión Artificial',
-      icono: Bot,
-      colorIcono: 'text-emerald-600',
-      colorBadge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      colorBorderHover: 'hover:border-emerald-400 hover:bg-emerald-500/5 hover:shadow-emerald-50',
-      tecnologias: ['OpenCV', 'NumPy', 'Pandas', 'Scikit-learn', 'MediaPipe']
-    },
-    {
-      titulo: 'Desarrollo Web & Backend',
-      icono: Code,
-      colorIcono: 'text-blue-600',
-      colorBadge: 'bg-blue-50 text-blue-700 border-blue-200',
-      colorBorderHover: 'hover:border-blue-400 hover:bg-blue-500/5 hover:shadow-blue-50',
-      tecnologias: ['React', 'JavaScript / JSX', 'Node.js', 'Express', 'Tailwind CSS', 'HTML5 / CSS3', 'SQL (MySQL)', 'MongoDB', 'APIs REST', 'Vite']
-    },
-    {
-      titulo: 'Lenguajes & Fundamentos',
+      titulo: 'Lenguajes',
       icono: Terminal,
       colorIcono: 'text-amber-600',
       colorBadge: 'bg-amber-50 text-amber-700 border-amber-200',
       colorBorderHover: 'hover:border-amber-400 hover:bg-amber-500/5 hover:shadow-amber-50',
-      tecnologias: ['Python', 'C++', 'Java', 'Git / GitHub', 'Protocolos Web (HTTP/WebSockets)']
+      tecnologias: ['JavaScript', 'Python', 'C++', 'HTML5', 'CSS3', 'Java']
     },
     {
-      titulo: 'Herramientas & Multimedia',
-      icono: Clapperboard,
+      titulo: 'Frontend & Maquetación',
+      icono: Code,
+      colorIcono: 'text-blue-600',
+      colorBadge: 'bg-blue-50 text-blue-700 border-blue-200',
+      colorBorderHover: 'hover:border-blue-400 hover:bg-blue-500/5 hover:shadow-blue-50',
+      tecnologias: ['React', 'Tailwind CSS', 'Vite', 'Angular']
+    },
+    {
+      titulo: 'UI/UX & Prototipado',
+      icono: Layout,
+      colorIcono: 'text-pink-600',
+      colorBadge: 'bg-pink-50 text-pink-700 border-pink-200',
+      colorBorderHover: 'hover:border-pink-400 hover:bg-pink-500/5 hover:shadow-pink-50',
+      tecnologias: ['Figma', 'Diseño de Interfaces', 'Accesibilidad Web']
+    },
+    {
+      titulo: 'Backend & APIs',
+      icono: Server,
+      colorIcono: 'text-indigo-600',
+      colorBadge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      colorBorderHover: 'hover:border-indigo-400 hover:bg-indigo-500/5 hover:shadow-indigo-50',
+      tecnologias: ['Node.js', 'Express', 'Flask', 'REST APIs', 'WebSockets']
+    },
+    {
+      titulo: 'IA & Análisis de Datos',
+      icono: Bot,
+      colorIcono: 'text-emerald-600',
+      colorBadge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      colorBorderHover: 'hover:border-emerald-400 hover:bg-emerald-500/5 hover:shadow-emerald-50',
+      tecnologias: ['TensorFlow', 'OpenCV', 'NumPy', 'Pandas']
+    },
+    {
+      titulo: 'Bases de Datos, Cloud & Herramientas',
+      icono: Database,
       colorIcono: 'text-purple-600',
       colorBadge: 'bg-purple-50 text-purple-700 border-purple-200',
       colorBorderHover: 'hover:border-purple-400 hover:bg-purple-500/5 hover:shadow-purple-50',
-      tecnologias: ['Figma', 'Photoshop', 'Filmora', 'DaVinciResolve']
+      tecnologias: ['MySQL / SQL', 'MongoDB', 'AWS', 'Git', 'GitHub']
     }
   ]
 

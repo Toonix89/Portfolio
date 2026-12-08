@@ -119,6 +119,7 @@ function App() {
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/proyectos" element={<Proyectos />} />
           <Route path="/proyectos/:id" element={<ProyectoDetalle />} />
+          <Route path="*" element={<Navigate to="/sobre-mi" replace />} />
         </Routes>
       </main>
 
